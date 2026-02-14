@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تولدت مبارک!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ffafbd, #ffc3a0);
+            font-family: 'Tahoma', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100vh;
+            color: #ff2d95;
+            overflow: hidden;
+        }
+        .intro, .main {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease;
+        }
+        .main {
+            opacity: 0;
+            pointer-events: none;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 30px;
+            background-color: #ff6b6b;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background-color: #ff8787;
+        }
+
+        /* قلب‌های متحرک */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحه ورود -->
+    <div class="intro">
+        <h1>تولدت مبارک گوگولی مگولی 🎂💗</h1>
+        <button id="enterBtn">ورود</button>
+    </div>
+
+    <!-- متن اصلی -->
+    <div class="main">
+        <p>امروز روز توئه و من، مبینا، عشقت و همسر آیندت 😏💖، می‌خوام بهت بگم که چقدر برام خاصی! امیدوارم امسال پر باشه از خنده‌های دیوونه‌کننده، ماجراجویی‌های بامزه و لحظاتی که حتی نتونی جلوی جیغ شادی‌ت رو بگیری</p>
+        <p>دوست داشتن تو برای من مثل یه هدیه بی‌پایانه و خوشحالم که می‌تونم این روز خاص رو با فکر کردن به تو جشن بگیرم، حتی از دور.</p>
+        <p>آرزو می‌کنم سال جدید زندگیت پر باشه از عشق‌های شیرین، موفقیت‌های خفن و کلی ماجراجویی فان 💝</p>
+        <p>تولدت مبارک گوگولی من! امیدوارم همیشه خوشحال باشی و لبخندت مثل خورشید بدرخشه</p>
+        <p>بازم تولدت مبارک کصخل 🥰</p>
+        <p>با تمام عشق،<br>مبینا 💖</p>
+    </div>
+
+    <!-- قلب‌های شناور -->
+    <script>
+        const colors = ["💖","💗","❤️"];
+        for (let i=0; i<20; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+            heart.style.fontSize = (15 + Math.random()*15) + "px";
+            heart.innerText = colors[Math.floor(Math.random()*colors.length)];
+            document.body.appendChild(heart);
+        }
+
+        // دکمه ورود
+        const btn = document.getElementById("enterBtn");
+        const intro = document.querySelector(".intro");
+        const main = document.querySelector(".main");
+
+        btn.addEventListener("click", () => {
+            intro.style.opacity = 0;
+            intro.style.pointerEvents = "none";
+            main.style.opacity = 1;
+            main.style.pointerEvents = "auto";
+        });
+    </script>
+</body>
+</html>
